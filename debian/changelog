@@ -1,6 +1,33 @@
-radxa-oobe (0.1.0) UNRELEASED; urgency=medium
+radxa-oobe (0.1.0) unstable; urgency=medium
 
   [ ZHANG Yuntian ]
   * docs: add README.md
+  * fix: use correct arguments for set_autologin_status
+  * fix: gdm autologin might fail if the file does not exist
+  * fix: Debian 11 does not have /usr/bin/bash
+  * fix: update comment to reflect the correct user name
+  * fix: allow browser link to work correctly
+  * fix: configure oem account to be able to run pkexec
+  * fix: auto launch calamares
+  * feat: allow oem account to be ssh'ed into
+  * fix: clean up leftover config files
+  * fix: incorrect config file path for sshd
+  * fix: delete the oem user on uninstall
+  * fix: forcefully delete oem account
+  * fix: clean up temp home as well
+  * chore: update dependencies
+  * fix: clean up legacy metafiles
+  * fix: integrate calamares with system theme
+  * feat: add clean up script
+  * feat: add initial TUI setup
+  * fix: remove unsupported option
+  * feat: import additional first boot config
+  * fix: set gdm service should not fail now
+  * fix: only run __oobe_init once
+  * Add 'resolute' and 'resolute-test' to pkg.conf.template
+  * feat: add currently supported distros
 
- -- "Radxa Computer Co., Ltd" <dev@radxa.com>  Mon, 08 Jul 2024 12:12:39 +0300
+  [ RadxaPanda ]
+  * chore: use rsetup instead of manual configs
+
+ -- "Radxa Computer (Shenzhen) Co., Ltd." <dev@radxa.com>  Wed, 09 Dec 2026 09:50:18 +0000
