@@ -1,10 +1,12 @@
 {
   "*": {
     "Releases": [
+      "bookworm",
+      "bookworm-test",
       "trixie",
       "trixie-test",
-      "sid",
-      "sid-test",
+      "noble",
+      "noble-test",
       "resolute",
       "resolute-test"
     ]
