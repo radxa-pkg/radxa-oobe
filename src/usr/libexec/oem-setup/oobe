@@ -123,7 +123,11 @@ __oobe_complete() {
 You have completed the setup.
 The current session will end now, and you can log in with your new account."
 
-	sudo /usr/libexec/oem-setup/cleanup
+	if ! sudo /usr/libexec/oem-setup/cleanup; then
+		msgbox "An error occurred when trying to clean up the setup.
+You can use Tab to select Cancel at the menu screen to exit the setup."
+		return 2
+	fi
 }
 
 tui_main() {

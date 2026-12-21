@@ -1,5 +1,8 @@
 #!/usr/bin/env bash
 
+set -euo pipefail
+shopt -s nullglob
+
 # THIS SCRIPT MUST BE RUN AS ROOT!
 
 mapfile -t SESSIONS < <(loginctl list-sessions -o json | jq -re '.[].session')
