@@ -5,9 +5,19 @@ shopt -s nullglob
 
 # THIS SCRIPT MUST BE RUN AS ROOT!
 
-mapfile -t SESSIONS < <(loginctl list-sessions -o json | jq -re '.[].session')
+list_session_ids() {
+	loginctl list-sessions "$@" | jq -re 'map(.session // error) | join("\n")'
+}
+
+# Since systemd 256, -o only controls journal output.
+if ! session_ids=$(list_session_ids --json=short 2>/dev/null); then
+	session_ids=$(list_session_ids -o json)
+fi
 
 # We depend on calamares-settings-radxa, so it will be removed as well
 apt-get autoremove -y radxa-oobe
 
-loginctl terminate-session "${SESSIONS[@]}"
+if [[ -n $session_ids ]]; then
+	mapfile -t SESSIONS <<<"$session_ids"
+	loginctl terminate-session "${SESSIONS[@]}"
+fi
