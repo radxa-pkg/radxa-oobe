@@ -3,7 +3,10 @@
 set -euo pipefail
 shopt -s nullglob
 
-# THIS SCRIPT MUST BE RUN AS ROOT!
+if ((UID != 0)); then
+	echo "oobe-cleanup must be run as root." >&2
+	exit 1
+fi
 
 list_session_ids() {
 	loginctl list-sessions "$@" | jq -re 'map(.session // error) | join("\n")'
