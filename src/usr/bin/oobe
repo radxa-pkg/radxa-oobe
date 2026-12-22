@@ -123,8 +123,9 @@ __oobe_complete() {
 You have completed the setup.
 The current session will end now, and you can log in with your new account."
 
-	if ! sudo /usr/libexec/oem-setup/cleanup; then
+	if ! sudo oobe-cleanup; then
 		msgbox "An error occurred when trying to clean up the setup.
+
 You can use Tab to select Cancel at the menu screen to exit the setup."
 		return 2
 	fi
@@ -145,6 +146,15 @@ tui_main() {
 		menu_add __oobe_complete "Complete"
 		wizard_call "Please select a task:"
 		if menu_is_cancelled; then
+			msgbox 'Radxa OOBE has been cancelled.
+
+Your system may not be configured properly.
+
+You can run "oobe" to relaunch OOBE setup,
+or configure your system manually under oem account.
+
+Once the system is configured, run "sudo oobe-cleanup"
+to remove OOBE and oem account. You can then log in with your own account.'
 			return
 		elif wizard_is_complete; then
 			return
