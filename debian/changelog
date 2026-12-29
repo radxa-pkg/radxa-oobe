@@ -1,3 +1,16 @@
+radxa-oobe (0.1.1) unstable; urgency=medium
+
+  [ ZHANG Yuntian ]
+  * fix: manage group with systemd-sysusers
+  * fix: sync with rsetup before.txt
+  * fix: catch error during clean up
+  * fix: support systemd >= 256
+  * fix: allow user to manually configure and remove OOBE
+  * fix: check if cleanup is ran as root
+  * hack: unblock build for now
+
+ -- "Radxa Computer (Shenzhen) Co., Ltd." <dev@radxa.com>  Tue, 29 Dec 2026 15:20:32 +0000
+
 radxa-oobe (0.1.0) unstable; urgency=medium
 
   [ ZHANG Yuntian ]
